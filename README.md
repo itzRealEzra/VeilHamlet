@@ -29,3 +29,5 @@ Open **Veil Hamlet - Local Test.html** in the project directory. The HTML contai
 - **Prototype 01:** Local training town, movement, camera zoom and repeatable dummy combat using a development sword mannequin.
 - **Prototype 02:** Revised gray mannequin poses, sword timing, 180 ms input buffer, sprint recovery and mouse HUD focus fixes.
 - **Prototype 03:** The crowned chibi cultivator replaces the mannequin as the character direction. Idle, walk, sprint, dash and cast are separate actions. Violet Crescent replaces the sword attack; the town and repeatable training loop are retained.
+
+- **Prototype 03.1:** Movement flicker fixed. Walk and sprint have 16 phase-continuous paper-sprite cels per direction (416 total atlas cels); idle, dash and Violet Crescent are unchanged. Directional hysteresis and stable footfall phase reduce abrupt transitions. Verified in native Three.js and Canvas on Windows.

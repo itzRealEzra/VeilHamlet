@@ -36,3 +36,7 @@ Qi gathering, meridians, realms and breakthroughs; sect techniques; inventory, q
 **Prototype 01** established the hamlet, camera and dummy benchmark using an unpainted faceless sword mannequin. It is a historical reference, not the current art brief.
 
 **Prototype 02** integrated Ezra's supplied update: 288 revised grayscale frames retained eight directions and the 144 × 144 tile/ground anchor. Sword silhouette, sprint arm swing, dash pitch and M1 timing were refined. A 180 ms attack/dash input buffer, stamina recovery threshold, and mouse HUD focus return improved responsiveness. These control improvements carry forward; the sword and mannequin do not.
+
+## Prototype 03.1 - gait continuity
+
+The old movement animation switched between independently painted standing, walking and flying keys halfway through some cycles, causing visible pose flashes. Use one corresponding facing and gait illustration per loop, with separate foot, knee, wrist, pelvis, hair and hem motion around a registered crown. Sixteen frames per walk/sprint direction retain their original 680/512 ms cycle duration. Idle, dash and cast remain the same. Keep animation phase during walk/sprint transitions and heading changes, and use adaptive filtering for the shrinking character. Do not introduce whole-pose flashes, double silhouettes or abrupt resets in future character assets.
