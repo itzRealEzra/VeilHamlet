@@ -1,0 +1,12 @@
+# Local-only prototype and editable private sources.
+/local/
+/Veil Hamlet - Local Test.html
+/Source/
+/references/
+node_modules/
+dist/
+.cache/
+.env
+.env.*
+!.env.example
+*.log
