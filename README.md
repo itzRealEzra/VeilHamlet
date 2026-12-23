@@ -5,7 +5,7 @@ An original Murim cultivation action RPG in early development. The first stage i
 ## Overview
 
 - **Engine:** Three.js, packaged offline in HTML5.
-- **Status:** Prototype 01: local training hamlet available (no public playable build).
+- **Status:** Prototype 02: Claude animation and input update integrated (local only).
 - **Repository:** [itzRealEzra/VeilHamlet](https://github.com/itzRealEzra/VeilHamlet)
 - **Documentation:** [GitHub Pages](https://itzrealezra.github.io/VeilHamlet/)
 - **Release branch:** `main` only.
@@ -42,3 +42,5 @@ Open the standalone **Veil Hamlet - Local Test.html** from the project directory
 
 - Project directory, README and Pages release initialized.
 - Offline local prototype with 8-direction sprite, 5 animation states, a repeatable training dummy, town collision, camera zoom and sword VFX.
+
+- Prototype 02: revised gray mannequin poses and contact timing, input buffering, stamina recovery lockout, and mouse HUD focus fixes.

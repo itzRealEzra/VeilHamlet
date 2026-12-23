@@ -18,3 +18,13 @@ Date: December 23, 2026. The tested local HTML is 3,714,237 bytes, SHA-256 `18f0
 - Physical Windows GPU performance and physical touchscreen testing are not measured here. Cloud software WebGL ran slowly; the local fallback prioritizes playability with simplified effects.
 - This is a gameplay draft: no cultivation progression, quests, equipment, or sound yet.
 - The public GitHub Pages site contains project documentation only. The playable test remains local.
+
+## Prototype 02 — supplied Claude update
+
+Date: December 23, 2026. Installed exact supplied HTML, 3,788,302 bytes; SHA-256 `f4e8370117cb8c203ffa468e112b8ed1cba750a5b56e9b3a4ee3aa89b7c02af5`. Four hero source files and the exact inline game runtime were synchronized. Previous release and original update inputs remain private and intact.
+
+- 288 frames across eight directions pass alpha, grayscale, margin, socket, and anchor checks. Embedded and standalone PNGs differ in compression only; all decoded RGBA pixels match.
+- Nine deterministic tests passed: previous five, input queue late/early attack, queue late/early dash, sprint recovery threshold, and timing alignment of M1 across all eight headings. Hit at 228 ms lies in the intended extended frame, 225–295 ms.
+- Verified exact standalone file on the user's Windows PC in Chrome with native Three.js r160; no Internet requests or uncaught application errors. Actual WASD, Shift sprint, Space dash, keyboard zoom and pointer focus behavior passed; actual right-facing attack reduced target health 100→66, while rear-facing attack missed.
+- Town, dummy, renderer vendor, HTML shell and detailed VFX unchanged. Full earlier browser repeat-clear results remain recorded above; the same deterministic repeat-clear and collision regressions were rerun.
+- Local-only game and supplied Update directory excluded from public Git. Documentation published separately.

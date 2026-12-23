@@ -41,3 +41,7 @@
 3. Sprint and dash are faster than walk; M1 only damages dummy in range and facing.
 4. Repeated kills/reset, path collision, occlusion, and camera zoom pass input-driven tests.
 5. Update this document and the README; commit documentation to main and verify Pages. Keep the local test and working assets out of the public release until specifically requested.
+
+## Prototype 02 — animation and responsiveness
+
+Integrated Ezra’s supplied update: 288 revised grayscale frames retain eight directions and the 144 × 144 tile/ground anchor. Sword silhouette, sprint arm swing, dash pitch and M1 timing were refined. A 180 ms attack/dash input buffer, stamina recovery threshold, and mouse HUD focus return improve responsiveness.
