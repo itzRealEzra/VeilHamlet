@@ -1,47 +1,38 @@
-# Veil Hamlet — Murim Cultivation RPG
+# Veil Hamlet: design and scope
 
 ## Overview
 
-**Prototype 01: the training hamlet.** Veil Hamlet is a new Murim cultivation action RPG. Start by making traversal, directional animation and sword combat satisfying before introducing progression or a large world. This is a fresh project separate from earlier prototypes.
+The first playable area is a traditional training hamlet. Follow the main road to a practice courtyard, move around the Straw Sentinel, and aim a short-range cast. This slice is for judging movement, character readability and contact timing before adding larger RPG systems.
 
-### Design pillars
+## Character direction: 2.5D chibi
 
-- Explore a small traditional hamlet: clear paths, timber and tiled-roof structures, natural greenery, a practice courtyard.
-- Independent sprite animation states, with stable ground anchors and transitions. The first character is a neutral, grayscale, **faceless** sword-wielding base; this is a reusable template, not a final hero costume.
-- Directional sword combat that reads clearly: anticipation, a short blade arc, visible impact, recovery. Movement should not make the player slide through buildings.
-- Offline-first local HTML5 test world. Everything required to launch the prototype is in a single HTML file. The public repository and Pages site contain documentation, not the playable local-only test.
+The supplied sheet establishes the character: gold crown, dark hair, purple layered robes, and a violet hand-cast crescent. Keep that silhouette and casting hand when completing missing views. A foreshortened or mirrored view is not a new character. Do not return to the gray 3D-looking mannequin, add a sword to the caster, or expose the original sheet on the public site.
 
-## Prototype scope
+The orthographic town uses painted layers. The hero is a flat animated sprite: her ground anchor and her position relative to each building decide what appears in front. The test is whether she can pass behind an eave while her feet stay planted, not simply whether the sprite looks smaller when moving up-screen.
 
-| Feature | Intended behavior |
+| Element | Behavior |
 |---|---|
-| Walk | WASD / arrows |
-| Sprint | Hold Shift while moving |
-| Dash | Space; short directional burst, cooldown |
-| Basic sword attack | Left click (M1); aims toward pointer |
-| Camera | Follow character; mouse wheel zoom |
-| Training dummy | Receives valid attacks, visibly reacts, can reset for repeated testing |
-| Town | Camera and occlusion use ground anchors; visible building bases prevent movement where they should |
-| Asset pipeline | Directional image atlas plus frame timing; separate ground, props, and dummy graphics; original VFX |
+| Idle and walk | Distinct breathing and eight-direction travel clips; timing in milliseconds |
+| Sprint and dash | Shift while moving to sprint; Space launches a short burst along the input/facing direction |
+| Violet Crescent | M1 casts toward the pointer; J casts toward current facing. The hand releases first, then the crescent and impact read separately |
+| Straw Sentinel | 100 HP; 34 damage per valid cast, once per cast; resets after defeat or R |
+| Camera and collision | Follow, zoom, ground-only footprints and depth sorting by feet |
+| Delivery | One offline HTML5 file locally; only documentation goes to GitHub Pages |
 
-## Future design backlog (not implemented)
+## Acceptance checks
 
-- Cultivation: Qi gathering, meridians, realms, breakthrough trials.
-- Martial arts: techniques/skills by sect, weapon and stance.
-- RPG: inventory, equipment, dialogue, quests and vendors.
-- World: roads, wilderness, hostile creatures, dungeons, factions and sect reputation.
-- Content: final character designs, outfits, portraits, additional creatures, sound and music.
-- Save/load and offline persistence after systems are stable.
-- Mobile control and accessibility pass when desktop combat prototype passes.
+1. Open the installed HTML directly from disk with networking disabled.
+2. At normal zoom, inspect all five actions across eight facings. Check the crown, face, flowing robes and casting hand; look for matte fringes, wrong-facing afterimages and drifting feet.
+3. Check a blink against its authored duration and a cast against the release cel. Valid damage occurs once at 228 ms during a 485 ms cast. A rear-facing or out-of-range cast must miss.
+4. Defeat the sentinel, wait for automatic recovery, and repeat without reloading. Check dash, roofs, boundaries and camera zoom in the finished build.
+5. Confirm the same character and crescent appear with hardware Three.js and forced Canvas. The compatibility mode may simplify dust and impact flecks. Record observed results in [QA](QA.md); acceptance criteria are not pass claims.
 
-## Release criteria
+## Backlog (not implemented)
 
-1. Single offline HTML file opens directly from disk, no server or external request.
-2. Character remains faceless and grayscale, sword visible; direction and distinct animations read at normal zoom.
-3. Sprint and dash are faster than walk; M1 only damages dummy in range and facing.
-4. Repeated kills/reset, path collision, occlusion, and camera zoom pass input-driven tests.
-5. Update this document and the README; commit documentation to main and verify Pages. Keep the local test and working assets out of the public release until specifically requested.
+Qi gathering, meridians, realms and breakthroughs; sect techniques; inventory, quests, vendors and dialogue; roads and wilderness encounters; outfit and creature variants, audio, persistence, and physical-device accessibility testing.
 
-## Prototype 02 — animation and responsiveness
+## Earlier prototypes
 
-Integrated Ezra’s supplied update: 288 revised grayscale frames retain eight directions and the 144 × 144 tile/ground anchor. Sword silhouette, sprint arm swing, dash pitch and M1 timing were refined. A 180 ms attack/dash input buffer, stamina recovery threshold, and mouse HUD focus return improve responsiveness.
+**Prototype 01** established the hamlet, camera and dummy benchmark using an unpainted faceless sword mannequin. It is a historical reference, not the current art brief.
+
+**Prototype 02** integrated Ezra's supplied update: 288 revised grayscale frames retained eight directions and the 144 × 144 tile/ground anchor. Sword silhouette, sprint arm swing, dash pitch and M1 timing were refined. A 180 ms attack/dash input buffer, stamina recovery threshold, and mouse HUD focus return improved responsiveness. These control improvements carry forward; the sword and mannequin do not.

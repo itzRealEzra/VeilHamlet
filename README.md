@@ -1,46 +1,31 @@
 # Veil Hamlet
 
-An original Murim cultivation action RPG in early development. The first stage is a local training hamlet for testing combat feel and directional movement before building the cultivation and world systems.
+A Murim cultivation action RPG built around a small training town. In the local test world, guide a purple-robed chibi cultivator through the hamlet and practice **Violet Crescent**, a short-range hand cast, against the Straw Sentinel.
 
-## Overview
+**Current direction: 2.5D chibi.** The character is animated from a directional sprite atlas, not a 3D character mesh. Three.js renders the orthographic town, ground contact, and overlaps with buildings. Cultivation progression is planned, not part of the training build.
 
-- **Engine:** Three.js, packaged offline in HTML5.
-- **Status:** Prototype 02: Claude animation and input update integrated (local only).
-- **Repository:** [itzRealEzra/VeilHamlet](https://github.com/itzRealEzra/VeilHamlet)
-- **Documentation:** [GitHub Pages](https://itzrealezra.github.io/VeilHamlet/)
-- **Release branch:** `main` only.
+## Play locally
 
-See [Overview and design draft](docs/OVERVIEW.md), [Engine and VFX research](docs/RESEARCH.md), and [Prototype QA](docs/QA.md).
-
-## Development workflow
-
-1. Read available project skills and supplied references before implementation.
-2. Swarm useful independent work in parallel.
-3. Build, test, review, improve and verify the result.
-4. Update relevant Markdown with completed work and known issues.
-5. Commit tested changes, push to `main`, and verify GitHub Pages after each completed task.
-
-The test world is **local HTML5 only**. The public repository and Pages site document the project; private test files, source art, dependency caches and secrets stay out of the public release. The game is not a public online demo.
-
-## Local launch
-
-Open the standalone **Veil Hamlet - Local Test.html** from the project directory. No build server or network is required. Three.js is the normal renderer; positively identified software graphics rendering selects a Canvas fallback. Advanced testing can append `?three=1` or `?canvas=1` to the local file URL.
-
-## Prototype controls
+Open **Veil Hamlet - Local Test.html** in the project directory. The HTML contains the game; no server, installation, or network is needed. Three.js is the normal renderer. If WebGL is unavailable or reports software rasterization, Canvas 2D uses the same character, controls and spell. To select a renderer for testing, append `?three=1` or `?canvas=1` to the file URL.
 
 | Input | Action |
 |---|---|
-| WASD / arrows | Walk |
-| Hold Shift | Sprint |
-| Space | Dash |
-| Left click (M1) | Sword attack |
-| Mouse wheel | Camera zoom |
-| J | Sword attack in current direction |
-| R | Reset training dummy |
+| WASD / arrows | Walk in eight directions |
+| Shift + move | Sprint |
+| Space | Dash in the movement or facing direction |
+| Left click (M1) / J | Cast toward the pointer / cast in the current facing direction |
+| Mouse wheel or + / -; 0 | Zoom; restore default zoom |
+| R | Reset the training dummy |
 
-## Progress
+## Project and releases
 
-- Project directory, README and Pages release initialized.
-- Offline local prototype with 8-direction sprite, 5 animation states, a repeatable training dummy, town collision, camera zoom and sword VFX.
+- [Design and scope](docs/OVERVIEW.md) · [Engine and VFX research](docs/RESEARCH.md) · [QA record](docs/QA.md)
+- [Repository](https://github.com/itzRealEzra/VeilHamlet) · [Documentation site](https://itzrealezra.github.io/VeilHamlet/)
+- The test world is **local HTML5 only**. GitHub and Pages publish documentation on `main`, not the game, source artwork, or private working files.
+- Read available project skills and supplied references; divide independent work, build, test and review; update Markdown before publishing verified documentation.
 
-- Prototype 02: revised gray mannequin poses and contact timing, input buffering, stamina recovery lockout, and mouse HUD focus fixes.
+## Version history
+
+- **Prototype 01:** Local training town, movement, camera zoom and repeatable dummy combat using a development sword mannequin.
+- **Prototype 02:** Revised gray mannequin poses, sword timing, 180 ms input buffer, sprint recovery and mouse HUD focus fixes.
+- **Prototype 03:** The crowned chibi cultivator replaces the mannequin as the character direction. Idle, walk, sprint, dash and cast are separate actions. Violet Crescent replaces the sword attack; the town and repeatable training loop are retained.

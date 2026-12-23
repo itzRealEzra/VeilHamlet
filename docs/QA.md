@@ -28,3 +28,12 @@ Date: December 23, 2026. Installed exact supplied HTML, 3,788,302 bytes; SHA-256
 - Verified exact standalone file on the user's Windows PC in Chrome with native Three.js r160; no Internet requests or uncaught application errors. Actual WASD, Shift sprint, Space dash, keyboard zoom and pointer focus behavior passed; actual right-facing attack reduced target health 100→66, while rear-facing attack missed.
 - Town, dummy, renderer vendor, HTML shell and detailed VFX unchanged. Full earlier browser repeat-clear results remain recorded above; the same deterministic repeat-clear and collision regressions were rerun.
 - Local-only game and supplied Update directory excluded from public Git. Documentation published separately.
+
+## Prototype 03 - 2.5D chibi conversion
+
+- Source: the supplied 30-pose purple/gold chibi sheet plus 16 newly painted front, front-quarter, rear-quarter and rear keys. 288 registered cels (interpolated/deformed from those keys, not 288 independently drawn images), 40 action/direction combinations, 192 x 192 tiles. The former mannequin assets are archived outside the active hero directory.
+- Pixel QA: every cel audited, at least 7 px transparent margin, no detached casting socket or rectangular matte; final non-lateral dash distinct from sprint. All eight crescent release cels align with the 228 ms contact.
+- 13/13 deterministic runtime tests passed (including movement/collision, dash, authored idle timing, palm position, single depth-aware crescent, hit/respawn).
+- 323 browser assertions passed on the exact final file in isolated Windows Chrome: native Three.js r160 and forced Canvas, all 40 real-input action/facing combinations, contact timing, miss, HP 100 -> 66 -> 32 -> 0, automatic respawn and repeat hit, landscape 844 x 390 emulated touch cast/dash. Zero external network requests, page or console errors. Physical iPhone not tested.
+- Visual comparison, frame contact sheets and test JSON are saved privately under local/proof/prototype-03. The offline HTML was rebuilt from installed source and matches the verified candidate byte-for-byte (SHA-256 dad46315b6518d9ce10bb6d6bc2199eedbf73cca5d13ab69a4476e13034aa11c). Prior build and assets are preserved in local/backups/prototype-02-before-chibi.
+- Release boundary unchanged: public main/Pages are documentation only; test HTML and art are local.
